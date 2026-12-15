@@ -96,9 +96,18 @@ Open **Status**. **Listener → Running** means the service has started. Once **
 
 </details>
 
-从没有更新按钮的旧版迁移时，请先从托盘退出，再用新 EXE 替换原文件，保留原路径和文件名。使用同一个 Windows 账户重新启动，以沿用本机配对。
+### 浏览器更新 · Updating from a browser
 
-For older versions without an update button, exit from the tray and replace the EXE at the same path and filename. Relaunch under the same Windows account to reuse this PC’s pairing.
+1.1.0 的更新器直连 GitHub。若网络要求使用系统代理，检查更新可能超时。遇到这种情况，或旧版没有更新按钮时，可按以下步骤升级。
+
+The 1.1.0 updater connects directly to GitHub. Checks may time out on networks that require a system proxy. Use the steps below on those networks or if an older version has no update button.
+
+1. 在浏览器打开 [Windows 最新版](https://github.com/ericying111/CodexWatch-Releases/releases/latest)，确认版本高于本机，再下载 EXE 和同一版本的 `SHA256SUMS.txt`。  
+   Open the [latest Windows release](https://github.com/ericying111/CodexWatch-Releases/releases/latest). If it is newer than your installed version, download the EXE and its matching `SHA256SUMS.txt`.
+2. 在下载目录打开 PowerShell，运行 `Get-FileHash -Algorithm SHA256 .\CodexWatch-*-win-x64.exe`，将对应文件的校验值与清单比对。不一致请停止。  
+   In the download folder, run `Get-FileHash -Algorithm SHA256 .\CodexWatch-*-win-x64.exe` in PowerShell. Compare the result for that file with the checksum list. Stop if they differ.
+3. 从托盘退出旧客户端，用新 EXE 替换原文件，保留原路径和文件名。使用同一个 Windows 账户重新启动，以沿用本机配对。  
+   Exit from the tray, replace the EXE at the same path and filename, then relaunch under the same Windows account to reuse this PC’s pairing.
 
 ## 隐私与组件 · Privacy and components
 
