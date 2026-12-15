@@ -28,16 +28,7 @@ Under **Software Update**, click **Check for Updates** to see the current status
 
 ## Windows app release notes
 
-### [1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.2)
+**[Windows 1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.2)**
 
-Fixes **Check for Updates** in the packaged Windows app. The portable app includes the TLS policy file required for secure connections. The updater distinguishes local TLS setup errors from network failures.
-
-### [1.1.1](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.1)
-
-Added support for the Windows manual HTTP proxy and the new project address. Use 1.1.2 to check for updates from the packaged app.
-
-### [1.1.0](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.0)
-
-- Added manual checks for signed updates and a separate close-to-tray option.
-- Kept the PC name, pairing and startup preferences across updates.
-- Removed test buttons from Settings while keeping normal watch alerts.
+- Fixed **Check for Updates** by including the missing TLS policy file in the portable Windows app.
+- The updater now reports local TLS setup errors separately from network failures.

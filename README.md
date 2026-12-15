@@ -31,7 +31,7 @@ Step away from your desk and see which Codex chat is still running, which needs 
 | **[C152 · 2.1.3 · App only](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.1.3/CodexWatch-C152-app.bin)** | Upgrade at `0x10000` only after confirming a matching partition layout with app0 active. |
 | [Firmware source](firmware/) · [ZIP](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.1.3/CodexWatch-C152-2.1.3-source.zip) | Includes the local setup page, sounds and build scripts. |
 
-[Windows app](WINDOWS.md) · [Watch firmware](firmware/README.md) · [Flashing and verification](FLASHING.md) · [All versions](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases)
+[Windows app](WINDOWS.md) · [Watch firmware](firmware/README.md) · [Flashing and verification](FLASHING.md) · [Latest Windows update](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/latest)
 
 ## 1. Pair the watch
 
@@ -121,12 +121,5 @@ The Windows updater verifies an Ed25519-signed manifest and checks the EXE again
 
 **[Windows 1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.2)**
 
-Fixes **Check for Updates** in the packaged Windows app. The portable app includes the TLS policy file required for secure connections. The updater distinguishes local TLS setup errors from network failures.
-
-**[Windows 1.1.1](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.1)**
-
-Added support for the Windows manual HTTP proxy and the new project address. Use 1.1.2 to check for updates from the packaged app.
-
-**[Windows 1.1.0](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.0)**
-
-Added a separate close-to-tray switch and manual, verified updates. Upgrades preserve pairing, PC name and preferences. Removed the test controls while keeping regular alerts.
+- Fixed **Check for Updates** by including the missing TLS policy file in the portable Windows app.
+- The updater now reports local TLS setup errors separately from network failures.
