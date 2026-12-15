@@ -13,6 +13,7 @@ from PyInstaller.archive.readers import CArchiveReader
 from PyInstaller.archive.writers import CArchiveWriter
 
 EXPECTED = {
+    "031d5786f062adfe33c5646dfb73f581d406f188938b73f355738f5d3138abe5",
     "b787a32cacb032d3e5c1b91903429819fe507482f6b0313b6aa3aabcc49e09b2",
     "9dc835c64a5e218b103e1cb366289892033d5e3bf344833e39959459da3e45f1",
 }
@@ -23,7 +24,7 @@ def unpack(exe: Path, out: Path):
         raise SystemExit("Use Windows and PyInstaller 6.22.3.")
     binary = exe.read_bytes()
     if hashlib.sha256(binary).hexdigest() not in EXPECTED:
-        raise SystemExit("Use the original Codex Watch Desktop 1.1.0 or 1.1.1 EXE.")
+        raise SystemExit("Use the original Codex Watch Desktop 1.1.0, 1.1.1 or 1.1.2 EXE.")
     src = CArchiveReader(exe)
     if src.options != ["pyi-contents-directory _internal"]:
         raise SystemExit("Unexpected bundle layout.")

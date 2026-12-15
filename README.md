@@ -26,7 +26,7 @@ Step away from your desk and see which Codex chat is still running, which needs 
 
 | Package | When to use it |
 | --- | --- |
-| **[Windows x64 · 1.1.1](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.1/CodexWatch-1.1.1-win-x64.exe)** | Download and run the portable EXE. If you’re on 1.1.0, see [Updating from a browser](#updating-from-a-browser). |
+| **[Windows x64 · 1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.2/CodexWatch-1.1.2-win-x64.exe)** | Download and run the portable EXE. If you’re on 1.1.0 or 1.1.1, see [Updating from a browser](#updating-from-a-browser). |
 | **[C152 · 2.1.3 · Full image](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.1.3/CodexWatch-C152.bin)** | First installation or full reinstall at `0x0`. |
 | **[C152 · 2.1.3 · App only](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.1.3/CodexWatch-C152-app.bin)** | Upgrade at `0x10000` only after confirming a matching partition layout with app0 active. |
 | [Firmware source](firmware/) · [ZIP](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.1.3/CodexWatch-C152-2.1.3-source.zip) | Includes the local setup page, sounds and build scripts. |
@@ -90,7 +90,7 @@ Open **Settings** to choose how the Windows app runs.
 - **Minimize to tray on close** keeps the listener running when you close the window. With the switch off, closing the window quits the app. **Quit** in the tray menu always stops the listener.
 - **Software Update → Check for Updates** shows the available version, download size and changes. Select **Update Now** to download and verify the update, or **Later** to postpone it.
 
-Version 1.1.1 uses the manual Windows proxy for HTTPS requests when configured and connects directly otherwise. It supports HTTP proxies that allow CONNECT without authentication. It sends no proxy credentials.
+Version 1.1.2 uses the manual Windows proxy for HTTPS requests when configured and connects directly otherwise. It supports HTTP proxies that allow CONNECT without authentication. It sends no proxy credentials.
 
 <details>
 <summary>See a sample update</summary>
@@ -103,7 +103,7 @@ The version, size and changes in this example illustrate the update dialog.
 
 ### Updating from a browser
 
-**Upgrading from 1.1.0?** Its updater connects directly to the previous GitHub address. If it can’t reach GitHub or follow the new address, use these steps once. They also work for older versions without an update button.
+**Upgrading from 1.1.0 or 1.1.1?** Use the browser once to switch to 1.1.2. Version 1.1.0 uses the original GitHub address. The packaged 1.1.1 app lacks a file required for secure connections. These steps also work for older versions without an update button.
 
 1. Open the [latest Windows version](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/latest) in your browser. If it’s newer than your installed version, download the EXE and the matching `SHA256SUMS.txt`.
 2. In the download folder, run `Get-FileHash -Algorithm SHA256 .\CodexWatch-*-win-x64.exe` in PowerShell. Compare the result for the downloaded EXE with its entry in the checksum list. Stop if they differ.
@@ -119,9 +119,13 @@ The Windows updater verifies an Ed25519-signed manifest and checks the EXE again
 
 ## Windows app release notes
 
+**[Windows 1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.2)**
+
+Fixes **Check for Updates** in the packaged Windows app. The portable app includes the TLS policy file required for secure connections. The updater distinguishes local TLS setup errors from network failures.
+
 **[Windows 1.1.1](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.1)**
 
-Update checks and downloads now use the new GitHub project address and support the Windows system proxy. Signature and file integrity checks remain in place.
+Added support for the Windows manual HTTP proxy and the new project address. Use 1.1.2 to check for updates from the packaged app.
 
 **[Windows 1.1.0](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.0)**
 

@@ -4,7 +4,7 @@
 
 The Windows app reads local Codex session activity and sends it to the paired C152 over your network. Check which chats are running, see when a reply is needed and keep an eye on usage limits while you’re away from your PC.
 
-[Download Windows 1.1.1](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.1/CodexWatch-1.1.1-win-x64.exe) · [Verify the download](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.1/SHA256SUMS.txt) · [Watch setup](FLASHING.md)
+[Download Windows 1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.2/CodexWatch-1.1.2-win-x64.exe) · [Verify the download](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.2/SHA256SUMS.txt) · [Watch setup](FLASHING.md)
 
 ## Pair Device
 
@@ -24,15 +24,17 @@ Use **Watch Wi-Fi** to scan and save a 2.4 GHz network over USB. Keep the PC and
 
 <img src="images/settings.png" width="740" alt="Network, startup and software update settings">
 
-Under **Software Update**, click **Check for Updates** to see the current status. If a newer version is available, review its size and notes, then choose **Update Now** or **Later**. If you’re using 1.1.0, [update once from your browser](README.md#updating-from-a-browser) to switch to the current project address.
+Under **Software Update**, click **Check for Updates** to see the current status. If a newer version is available, review its size and notes, then choose **Update Now** or **Later**. If you’re using 1.1.0 or 1.1.1, [update once from your browser](README.md#updating-from-a-browser) to switch to the current project address.
 
 ## Windows app release notes
 
+### [1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.2)
+
+Fixes **Check for Updates** in the packaged Windows app. The portable app includes the TLS policy file required for secure connections. The updater distinguishes local TLS setup errors from network failures.
+
 ### [1.1.1](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.1)
 
-- Checks and downloads use the Windows manual HTTP proxy where configured, including proxy exceptions. The proxy must allow HTTPS tunnels without a login.
-- The updater connects to the new GitHub project address. TLS, signature and file integrity checks remain enabled.
-- Connection errors now distinguish a proxy failure from a direct connection failure.
+Added support for the Windows manual HTTP proxy and the new project address. Use 1.1.2 to check for updates from the packaged app.
 
 ### [1.1.0](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.0)
 

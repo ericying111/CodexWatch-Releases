@@ -4,12 +4,12 @@ The Windows client dynamically links Qt, PySide and Shiboken. The portable EXE e
 
 ## Prepare a local copy
 
-Use Python 3.12 on Windows x64. Place the original [Windows 1.1.1 EXE](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.1) in the project root, open PowerShell there and run the following commands. For version 1.1.0, substitute the matching EXE filename.
+Use Python 3.12 on Windows x64. Place the original [Windows 1.1.2 EXE](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.2) in the project root, open PowerShell there and run the following commands. For versions 1.1.0 and 1.1.1, substitute the matching EXE filename.
 
 ```powershell
 py -3.12 -m venv .link-env
 .\.link-env\Scripts\python.exe -m pip install PyInstaller==6.22.3
-.\.link-env\Scripts\python.exe tools\relink_qt.py CodexWatch-1.1.1-win-x64.exe linked
+.\.link-env\Scripts\python.exe tools\relink_qt.py CodexWatch-1.1.2-win-x64.exe linked
 ```
 
 The tool verifies the original EXE’s SHA-256 and writes to a new directory. The output directory must not already exist.
