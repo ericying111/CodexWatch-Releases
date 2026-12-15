@@ -1,4 +1,4 @@
-"""Expose the dynamically linked runtime from the original 1.1.0 Windows bundle.
+"""Expose the dynamically linked runtime from the original Windows bundles.
 
 Use Python 3.12 and PyInstaller 6.22.3 on Windows x64. Does not run the program,
 edit an installed client, access a profile, contact the network or sign anything.
@@ -12,15 +12,18 @@ import sys
 from PyInstaller.archive.readers import CArchiveReader
 from PyInstaller.archive.writers import CArchiveWriter
 
-EXPECTED = "b787a32cacb032d3e5c1b91903429819fe507482f6b0313b6aa3aabcc49e09b2"
+EXPECTED = {
+    "b787a32cacb032d3e5c1b91903429819fe507482f6b0313b6aa3aabcc49e09b2",
+    "9dc835c64a5e218b103e1cb366289892033d5e3bf344833e39959459da3e45f1",
+}
 
 
 def unpack(exe: Path, out: Path):
     if sys.platform != "win32" or version("PyInstaller") != "6.22.3":
         raise SystemExit("Use Windows and PyInstaller 6.22.3.")
     binary = exe.read_bytes()
-    if hashlib.sha256(binary).hexdigest() != EXPECTED:
-        raise SystemExit("Use the original Codex Watch Desktop 1.1.0 release.")
+    if hashlib.sha256(binary).hexdigest() not in EXPECTED:
+        raise SystemExit("Use the original Codex Watch Desktop 1.1.0 or 1.1.1 EXE.")
     src = CArchiveReader(exe)
     if src.options != ["pyi-contents-directory _internal"]:
         raise SystemExit("Unexpected bundle layout.")

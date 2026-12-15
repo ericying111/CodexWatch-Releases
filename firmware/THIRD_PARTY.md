@@ -1,6 +1,6 @@
-# C152 firmware · Third-party notices
+# Third-party components in the M5Stack StopWatch C152 firmware
 
-The firmware uses the following libraries, resources and build tools. These notices describe their respective upstream components. Keep the [license texts](licenses/) with the source and the corresponding firmware distribution.
+This page lists the libraries, fonts and tools used to build Codex Watch for the M5Stack StopWatch C152. Each component retains its upstream license. Keep the [license texts](licenses/) with the firmware and its source.
 
 ## Device libraries and fonts
 
