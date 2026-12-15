@@ -1,0 +1,6 @@
+*.html text eol=lf
+*.pcm binary
+*.hpp text eol=lf
+*.cpp text eol=lf
+*.py text eol=lf
+*.ini text eol=lf

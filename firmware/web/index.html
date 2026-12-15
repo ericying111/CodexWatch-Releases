@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<meta name="referrer" content="same-origin">
+<title>Codex Watch</title>
+<style>body{margin:0;background:#050608;color:#fff;color-scheme:dark}</style>
+</head>
+<body>
+<!-- PORTAL_BEGIN -->
+<style>
+#cw-phone{color-scheme:dark;color:#f4f7fc;background:#050608;margin:0 auto;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;max-width:520px;width:100%;text-align:left;isolation:isolate;padding:18px 16px 24px;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));--sky:#62bdff;--sub:#a1acbc;--surface:#13171e;--line:#272d37;--good:#67e5ae;--bad:#ff8892}
+#cw-phone,#cw-phone *{box-sizing:border-box;min-width:0}
+#cw-phone button,#cw-phone input{font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;min-height:44px;line-height:1.3;letter-spacing:normal;touch-action:manipulation;text-align:inherit;box-shadow:none;border-radius:0}
+#cw-phone button{cursor:pointer;transition:background .15s}
+#cw-phone button:disabled{opacity:.42;cursor:default}
+#cw-phone button:focus-visible,#cw-phone input:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+#cw-phone button:active:not(:disabled){background-color:#263546}
+#cw-phone h1,#cw-phone h2,#cw-phone p{margin:0;letter-spacing:normal;color:inherit}
+#cw-phone h1{font-size:25px;line-height:1.25;letter-spacing:-.035em;font-weight:650;margin:24px 0 13px}
+#cw-phone h2{font-size:15px;line-height:1.35;font-weight:600}
+#cw-phone .ph-row{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#cw-phone .ph-head{height:46px;margin-bottom:15px}
+#cw-phone .ph-brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.17em;color:white}
+#cw-phone .ph-logo{display:block;width:29px;height:29px;border-radius:50%;background:conic-gradient(var(--sky) 0 71%,#243546 71%);padding:3px;flex-shrink:0}
+#cw-phone .ph-logo:before{content:"";display:block;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:3px solid #050608;box-shadow:inset 0 0 0 1.5px white;background:#050608}
+#cw-phone .ph-link{font-weight:550;color:var(--sky);font-size:14px;padding:0 3px;border-radius:10px}
+#cw-phone .ph-done{padding:0 14px;background:#112639;border-radius:14px}
+#cw-phone .ph-tabs{display:flex;gap:4px;border-radius:15px;background:var(--surface);padding:4px}
+#cw-phone .ph-tab{flex:1 1 0;text-align:center;border-radius:11px;color:var(--sub);font-weight:550;font-size:14px}
+#cw-phone .ph-tab[aria-pressed=true]{background:#25394c;color:#a1d7ff}
+#cw-phone .ph-sub{font-size:13px;color:var(--sub);line-height:1.45;overflow-wrap:anywhere}
+#cw-phone .ph-end{margin-top:22px;font-size:12px;text-align:center;padding:0 6px}
+#cw-phone .ph-section{margin-top:14px;min-height:44px}
+#cw-phone .ph-chip{display:inline-block;color:var(--good);font-size:12px;font-weight:500;white-space:nowrap}
+#cw-phone .ph-chip:before{display:inline-block;width:6px;height:6px;content:"";background:currentColor;vertical-align:2px;border-radius:50%;margin-right:6px}
+#cw-phone .ph-list{background:var(--surface);border-radius:17px;overflow:hidden}
+#cw-phone .ph-list>*+*{border-top:1px solid var(--line)}
+#cw-phone .ph-item{padding:14px;width:100%;min-height:60px;text-align:left;gap:13px}
+#cw-phone .ph-content{display:flex;flex:1;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+#cw-phone .ph-name{display:block;font-size:15px;font-weight:550;line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:isolate}
+#cw-phone .ph-arrow{border:solid #8995a8;border-width:2px 2px 0 0;flex:0 0 8px;height:8px;transform:rotate(45deg);margin-right:4px}
+#cw-phone .ph-symbol{display:inline-flex;position:relative;width:25px;height:21px;flex:none;color:#91a0b4}
+#cw-phone .ph-active{color:var(--sky)}
+#cw-phone .ph-pc:before,#cw-phone .ph-pc:after{content:"";position:absolute;border-radius:3px;border:2px solid currentColor;inset:0 0 4px}
+#cw-phone .ph-pc:after{border-width:1px;inset:auto 5px 0}
+#cw-phone .ph-signal{gap:3px;align-items:end;height:17px}
+#cw-phone .ph-signal i{display:block;flex:1 1 auto;background:currentColor;border-radius:1.5px;height:100%}
+#cw-phone .ph-signal i:nth-child(1){height:28%}
+#cw-phone .ph-signal i:nth-child(2){height:52%}
+#cw-phone .ph-signal i:nth-child(3){height:76%}
+#cw-phone .ph-signal i.ph-weak{opacity:.22}
+#cw-phone .ph-field{margin:16px 0}
+#cw-phone .ph-field label{display:block;font-size:14px;color:#d8dfeb;font-weight:550;margin:0 0 8px}
+#cw-phone .ph-entry{display:flex;align-items:center;background:var(--surface);border:1px solid #313947;border-radius:13px;overflow:hidden}
+#cw-phone .ph-entry input{width:100%;flex:1 1 auto;font-size:16px;padding:12px;min-height:50px;border-radius:12px;appearance:none}
+#cw-phone .ph-entry input[readonly]{color:var(--sub)}
+#cw-phone .ph-entry button{flex:none;padding:0 12px}
+#cw-phone .ph-entry+.ph-sub{margin-top:6px}
+#cw-phone .ph-search{position:relative;margin-top:16px}
+#cw-phone .ph-search input{padding-left:42px}
+#cw-phone .ph-search:before,#cw-phone .ph-search:after{content:"";position:absolute;pointer-events:none;color:var(--sub)}
+#cw-phone .ph-search:before{width:15px;height:15px;border:2px solid currentColor;border-radius:50%;left:15px;top:16px}
+#cw-phone .ph-search:after{width:8px;height:2px;border-radius:2px;background:currentColor;left:26px;top:31px;transform:rotate(45deg)}
+#cw-phone .ph-manual{display:block;margin:8px auto 0}
+#cw-phone .ph-primary,#cw-phone .ph-secondary,#cw-phone .ph-danger{display:block;width:100%;padding:13px;border-radius:14px;text-align:center;font-weight:600;min-height:48px;margin-top:11px;background:#19202b}
+#cw-phone .ph-primary{background:var(--sky);color:#081625}
+#cw-phone .ph-danger{color:var(--bad);background:#29171d}
+#cw-phone .ph-form{margin:21px 0 0}
+#cw-phone .ph-tools{margin:6px 0 20px}
+#cw-phone .ph-tools button{font-size:14px}
+#cw-phone .ph-meta{flex-wrap:wrap;column-gap:12px;row-gap:4px;min-height:54px}
+#cw-phone .ph-meta .ph-name{font-size:14px;max-width:100%;margin-left:auto;text-align:right}
+#cw-phone .ph-empty{padding:17px 14px}
+#cw-phone .ph-message:not(:empty){border-radius:12px;background:#102622;color:var(--good);font-size:14px;margin:12px 0;padding:12px 14px;overflow-wrap:anywhere}
+#cw-phone .ph-message[role=alert]:not(:empty){background:#2b161c;color:#ffa2a8}
+#cw-phone .ph-status{padding:20px 0;overflow-wrap:anywhere}
+#cw-phone .ph-volume{display:block;padding:15px 15px 4px}
+#cw-phone .ph-secondary[hidden]{display:none}
+#cw-phone .ph-volume output{color:var(--sky);font-weight:600;font-variant-numeric:tabular-nums}
+#cw-phone .ph-volume input{display:block;width:100%;accent-color:var(--sky);appearance:auto}
+#cw-phone .ph-toggle{padding:11px 15px;width:100%;min-height:52px;font-size:14px;font-weight:500}
+#cw-phone .ph-toggle span{background:#3a4453;width:44px;height:26px;flex:none;display:flex;align-items:center;border-radius:20px;padding:3px}
+#cw-phone .ph-toggle span:after{content:"";display:block;background:#fff;border-radius:50%;width:20px;height:20px}
+#cw-phone .ph-toggle[aria-checked=true] span{background:var(--sky);justify-content:flex-end}
+#cw-phone .ph-toggle[aria-checked=true] span:after{background:#081625}
+#cw-phone .ph-muted{margin:10px 0}
+</style>
+<div id="cw-phone" lang="en" role="region" aria-label="Codex Watch management">
+  <div class="ph-status" role="status">Connecting to your watch…</div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const root=document.getElementById("cw-phone");
+  if(!root) return;
+  let state=null,tab="wifi",screen=0,locked=false,scanTimer=0,notice=null;
+  let scanResults=null,scanQuery="";
+  const lost="Could not reach the watch. Reconnect to its hotspot and try again.";
+  /* LIVE_BEGIN */
+  async function request(path,body) {
+    const abort=typeof AbortController==="function"?new AbortController():null;
+    const timer=abort?setTimeout(()=>abort.abort(),9000):0;
+    try {
+      // A no-referrer policy may serialize a same-origin POST's Origin as
+      // "null". The watch expects the local origin, including on Safari.
+      const options={cache:"no-store",redirect:"error",credentials:"omit",mode:"same-origin",
+                     referrerPolicy:"same-origin"};
+      if(abort) options.signal=abort.signal;
+      if(body){
+        options.method="POST";
+        options.headers={"Content-Type":"application/json"};
+        options.body=JSON.stringify(body);
+      }
+      const here=body?null:screen;
+      let response;
+      try {
+        response=await fetch(path,options);
+      } catch(e) {
+        // Give the phone a moment to recover its hotspot link. Keep the
+        // original deadline and never replay a write or restart a radio scan.
+        if(body || e.name!=="TypeError" || here!==screen || abort?.signal.aborted) throw e;
+        await new Promise(resolve=>setTimeout(resolve,400));
+        if(here!==screen || abort?.signal.aborted) throw e;
+        response=await fetch(path.split("?")[0],options);
+      }
+      const data=await response.json();
+      if(!response.ok && !data.error) throw Error();
+      return data;
+    } catch(_) { throw Error(lost); }
+    finally { clearTimeout(timer); }
+  }
+  let lastActivity=Date.now(),expiry=0;
+  function activity(){
+    if(!state) return;
+    clearTimeout(expiry);
+    expiry=setTimeout(()=>end("Session expired","Scan the watch again to reconnect."),300000);
+    if(Date.now()-lastActivity>30000){
+      lastActivity=Date.now();
+      request("/api/action",{action:"activity",token:state.token}).catch(()=>{});
+    }
+  }
+  root.addEventListener("input",activity);
+  root.addEventListener("click",activity);
+  window.addEventListener("pagehide",()=>{clearTimeout(expiry);root.closePortal();});
+  window.addEventListener("pageshow",e=>{if(e.persisted) root.openPortal();});
+  /* LIVE_END */
+  function node(tag,cls,text){
+    const n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(text!==undefined) n.textContent=text;
+    return n;
+  }
+  function group(cls,...children){
+    const n=node("div",cls);
+    n.append(...children);
+    return n;
+  }
+  const note=t=>node("p","ph-sub",t);
+  const row=(...xs)=>group("ph-row",...xs);
+  const name=t=>node("span","ph-name",t);
+  const chip=t=>node("span","ph-chip",t);
+  function button(label,fn,cls="ph-link"){
+    const b=node("button",cls+" cursor-interaction",label);
+    b.type="button";
+    b.addEventListener("click",()=>{if(!locked) fn();});
+    return b;
+  }
+  function say(text,error=false){
+    notice.setAttribute("role",error?"alert":"status");
+    notice.textContent=text;
+  }
+  function clear(){
+    ++screen;
+    clearTimeout(scanTimer);
+    root.querySelectorAll("input").forEach(el=>{el.value="";});
+    root.textContent="";
+    root.removeAttribute("aria-busy");
+    locked=false;
+    notice=node("div","ph-message");
+    notice.setAttribute("role","status");
+  }
+  function header(action){
+    const logo=group("ph-brand",node("span","ph-logo"),node("span","","CODEX WATCH"));
+    const head=group("ph-row ph-head",logo);
+    if(action) head.append(action);
+    root.append(head);
+    /* HEADER_EXTRA */
+  }
+  function end(title,message){
+    state=null;
+    scanResults=null;
+    scanQuery="";
+    clear();
+    header();
+    root.append(node("h1","",title),note(message));
+  }
+  function setBusy(value){
+    locked=value;
+    root.setAttribute("aria-busy",String(value));
+    root.querySelectorAll("input,button").forEach(b=>{
+      if(value && !b.disabled){b.setAttribute("data-ph-busy","");b.disabled=true;}
+      if(!value && b.hasAttribute("data-ph-busy")){b.removeAttribute("data-ph-busy");b.disabled=false;}
+    });
+  }
+  function check(data){
+    if(!data || data.error || data.ok===false)
+      throw Error(data && data.error || lost);
+    return data;
+  }
+  async function load(message){
+    const here=screen;
+    setBusy(true);
+    try {
+      const data=check(await request("/api/state"));
+      if(here!==screen) return;
+      if(!data.token || !Array.isArray(data.networks) || !Array.isArray(data.devices) || !data.info) throw Error(lost);
+      state=data;
+      show(message);
+    } catch(e){
+      if(here!==screen) return;
+      end("Connection lost",e.message || lost);
+      root.append(button("Retry",root.openPortal,"ph-primary"));
+    }
+  }
+  async function submit(action,body,message){
+    if(locked || !state) return;
+    const here=screen;
+    setBusy(true);
+    say(action==="finish"?"Closing hotspot…":"Saving…");
+    try {
+      const data=check(await request("/api/action",{action,token:state.token,...body}));
+      if(here!==screen) return;
+      if(!data.ok) throw Error(lost);
+      if(action==="finish"){
+        end("All done","Your settings are saved. The watch is closing the hotspot.");
+        return;
+      }
+      await load(message);
+    } catch(e){
+      if(here!==screen) return;
+      setBusy(false);
+      say(e.message || lost,true);
+    }
+  }
+  function show(message){
+    clear();
+    let dirty=()=>false;
+    function leave(fn){
+      if(dirty()) say("Save or discard your sound changes before leaving.",true);
+      else fn();
+    }
+    header(button("Done",()=>leave(()=>submit("finish",{})),"ph-link ph-done"));
+    const tabs=group("ph-tabs");
+    tabs.setAttribute("role","group");
+    tabs.setAttribute("aria-label","Settings");
+    for(const [id,label] of [["wifi","Wi-Fi"],["devices","Devices"],["sound","Sound"],["info","Info"]]){
+      const b=button(label,()=>{if(tab!==id) leave(()=>{tab=id;show();});},"ph-tab");
+      b.setAttribute("aria-pressed",String(id===tab));
+      tabs.append(b);
+    }
+    root.append(tabs,notice);
+    if(message) say(message);
+    if(tab==="wifi") networks();
+    else if(tab==="devices") devices();
+    else if(tab==="sound") dirty=soundPanel();
+    else info();
+    root.append(node("p","ph-sub ph-end","Tap Done to close the hotspot."));
+  }
+  function soundPanel(){
+    root.append(node("h1","","Sound & Vibration"));
+    const source=state.sound;
+    const controls=[["touch","Touch Sounds"],["notifications","Notification Sounds"],
+                    ["vibration","Vibration"],["silent","Silent Mode"]];
+    if(!source || !Number.isInteger(source.volume) || source.volume<0 || source.volume>100 ||
+        controls.some(([key])=>typeof source[key]!=="boolean")){
+      root.append(note("Sound settings unavailable."),button("Refresh",()=>load(),"ph-secondary"));
+      return ()=>false;
+    }
+    const draft={volume:source.volume};
+    const dirty=()=>Object.keys(draft).some(key=>draft[key]!==source[key]);
+    const list=group("ph-list");
+    const volume=node("input","cursor-interaction");
+    volume.id="cw-phone-volume";
+    volume.type="range";
+    volume.min="0";
+    volume.max="100";
+    volume.step="1";
+    volume.value=String(draft.volume);
+    const value=node("output","");
+    const field=node("div","ph-volume");
+    const label=node("label","ph-name","Volume");
+    label.htmlFor=volume.id;
+    field.append(row(label,value),volume);
+    list.append(field);
+    const save=button("Save",()=>submit("soundSave",{...draft},"Sound settings saved."),"ph-primary");
+    const discard=button("Discard changes",()=>show(),"ph-secondary");
+    const hint=node("p","ph-sub ph-muted","Silent Mode mutes sounds. Vibration stays independent.");
+    function update(changed=true){
+      value.textContent=draft.volume+"%";
+      volume.setAttribute("aria-valuetext",draft.volume+" percent");
+      discard.hidden=!dirty();
+      if(changed) say("");
+    }
+    volume.addEventListener("input",()=>{
+      draft.volume=Math.round(Math.max(0,Math.min(100,Number(volume.value))));
+      update();
+    });
+    for(const [key,label] of controls){
+      draft[key]=source[key];
+      const toggle=button(label,()=>{
+        draft[key]=!draft[key];
+        toggle.setAttribute("aria-checked",String(draft[key]));
+        update();
+      },"ph-row ph-toggle");
+      toggle.setAttribute("role","switch");
+      toggle.setAttribute("aria-checked",String(draft[key]));
+      toggle.append(node("span",""));
+      list.append(toggle);
+    }
+    root.append(list,hint,save,discard);
+    /* SOUND_EXTRA */
+    update(false);
+    return dirty;
+  }
+  function section(label,action){
+    const wrap=group("ph-row ph-section",node("h2","",label));
+    if(action) wrap.append(action);
+    const list=group("ph-list");
+    root.append(wrap,list);
+    return list;
+  }
+  function entry(kind,title,detail,onClick,active=false,level=4){
+    const icon=node("span","ph-symbol ph-"+kind+(active?" ph-active":""));
+    icon.setAttribute("aria-hidden","true");
+    if(kind==="signal") for(let i=0;i<4;i++) icon.append(node("i",i>=level?"ph-weak":""));
+    const content=group("ph-content",name(title));
+    if(detail) content.append(detail);
+    const item=onClick?button("",onClick,"ph-row ph-item"):group("ph-row ph-item");
+    item.append(icon,content);
+    if(onClick) item.append(node("span","ph-arrow"));
+    return item;
+  }
+  function networks(){
+    root.append(node("h1","","Wi-Fi Networks"));
+    const saved=state.networks;
+    if(state.connected) root.append(group("ph-row",chip("Watch connected"),name(state.connected)));
+    else if(saved.length) root.append(note("Your watch is offline. It will try saved networks when setup ends."));
+    if(!saved.length){
+      chooseWifi(true);
+      return;
+    }
+    if(saved.length<10){
+      root.append(button("+ Add network",()=>{scanQuery="";chooseWifi();},"ph-primary"));
+    }else root.append(note("Forget a network before adding another."));
+    const list=section("Saved · "+saved.length+"/10");
+    for(const n of saved){
+      const current=n.ssid===state.connected;
+      list.append(entry("signal",n.ssid,current?chip("Watch connected"):null,()=>editNetwork(n.ssid,true),current));
+    }
+  }
+  function chooseWifi(inline=false){
+    if(!inline){
+      clear();
+      header(button("Back",()=>show()));
+      root.append(node("h1","","Choose Wi-Fi"),notice);
+    }
+    root.append(note("Choose a 2.4 GHz network for your watch. Keep your phone on the watch hotspot until you tap Done."));
+    const search=node("input","");
+    search.type="search";
+    search.id="cw-phone-search";
+    search.placeholder="Search Wi-Fi";
+    search.setAttribute("aria-label","Search Wi-Fi");
+    search.setAttribute("autocapitalize","off");
+    search.setAttribute("autocorrect","off");
+    search.autocomplete="off";
+    search.spellcheck=false;
+    search.value=scanQuery;
+    root.append(group("ph-entry ph-search",search));
+    const scan=button("Refresh",()=>startScan(true));
+    const nearby=section("Nearby · 2.4 GHz",scan);
+    nearby.setAttribute("aria-live","polite");
+    const back=()=>inline?show():chooseWifi();
+    root.append(button("Add hidden network",()=>editNetwork("",false,back),"ph-link ph-manual"));
+    const here=screen;
+    let attempts=0;
+    function render(){
+      if(!scanResults || scan.disabled) return;
+      nearby.textContent="";
+      const term=scanQuery.toLowerCase();
+      for(const n of scanResults){
+        if(!n.ssid.toLowerCase().includes(term)) continue;
+        const saved=state.networks.some(item=>item.ssid===n.ssid);
+        const current=saved && n.ssid===state.connected;
+        const detail=current?chip("Watch connected"):saved?note("Saved"):!n.secure?note("Open network · Not supported"):null;
+        nearby.append(entry("signal",n.ssid,detail,saved||n.secure?()=>editNetwork(n.ssid,saved,back):null,current,
+          n.rssi>=-55?4:n.rssi>=-67?3:n.rssi>=-77?2:1));
+      }
+      if(!nearby.childElementCount) nearby.append(node("p","ph-empty ph-sub",
+        scanResults.length?"No matching networks.":"No networks found. Try refreshing."));
+    }
+    search.addEventListener("input",()=>{scanQuery=search.value;render();});
+    function startScan(refresh=false){
+      if(scan.disabled || here!==screen) return;
+      attempts=0;
+      scanResults=null;
+      scan.disabled=true;
+      scan.textContent="Scanning…";
+      nearby.textContent="";
+      poll(refresh);
+    }
+    async function poll(refresh=false){
+      try{
+        const data=check(await (refresh?request("/api/scan?refresh=1"):request("/api/scan")));
+        if(here!==screen) return;
+        if(data.busy){
+          if(++attempts>=20) throw Error("Scan timed out. Try again.");
+          scanTimer=setTimeout(poll,750);
+          return;
+        }
+        const seen=new Set();
+        scanResults=(data.networks||[]).slice().sort((a,b)=>b.rssi-a.rssi).filter(n=>{
+          if(!n.ssid || seen.has(n.ssid)) return false;
+          seen.add(n.ssid);
+          return true;
+        });
+      }catch(e){
+        if(here!==screen) return;
+        nearby.append(node("p","ph-empty ph-sub",e.message || lost));
+      }
+      scan.disabled=false;
+      scan.textContent="Refresh";
+      render();
+    }
+    // Switching editors or filtering must not start another radio scan.
+    if(scanResults) render(); else startScan();
+  }
+  function devices(){
+    root.append(node("h1","","Paired Devices"),note("To switch computers, hold the yellow button on your watch."));
+    const pcs=state.devices;
+    const add=button("+ Pair device",()=>editDevice());
+    add.disabled=pcs.length>=10;
+    const list=section("Authorized · "+pcs.length+"/10",add);
+    for(const pc of pcs){
+      const active=pc.id===state.active;
+      list.append(entry("pc",pc.name,active?chip("Current device"):null,()=>editDevice(pc),active));
+    }
+    if(!pcs.length) list.append(node("p","ph-empty ph-sub","Pair a computer running Codex Watch."));
+    if(add.disabled) root.append(note("Remove a device before adding another."));
+  }
+  function info(){
+    const d=state.info;
+    const active=state.devices.find(pc=>pc.id===state.active);
+    root.append(node("h1","","Device Information"));
+    const list=group("ph-list");
+    for(const [label,value] of [
+      ["Device Name",d.name],["Firmware Version",d.version],
+      ["Battery Level",d.battery>=0?d.battery+"%":"Unavailable"],
+      ["Watch Network Status",d.status],["Watch Wi-Fi",state.connected || "Not connected"],
+      ["Current Device",active?active.name:"None"]
+    ]) list.append(group("ph-row ph-item ph-meta",note(label),name(value)));
+    root.append(list,button("Refresh",()=>load(),"ph-secondary"));
+  }
+  function field(form,id,label,value,hint,secret=false){
+    /* FIELD_EXTRA */
+    const input=node("input");
+    input.type=secret?"password":"text";
+    input.id="cw-phone-"+id;
+    input.setAttribute("autocapitalize","off");
+    input.setAttribute("autocorrect","off");
+    input.spellcheck=false;
+    input.autocomplete=secret?"new-password":"off";
+    input.required=true;
+    input.value=value;
+    const caption=node("label","",label);
+    caption.htmlFor=input.id;
+    const entry=group("ph-entry",input);
+    if(secret){
+      const toggle=button("Show",()=>{
+        input.type=input.type==="text"?"password":"text";
+        toggle.textContent=input.type==="text"?"Hide":"Show";
+      });
+      entry.append(toggle);
+    }
+    const box=group("ph-field",caption,entry);
+    if(hint) box.append(note(hint));
+    form.append(box);
+    return input;
+  }
+  function formPage(title,label,onSubmit,back=()=>show()){
+    clear();
+    header(button("Cancel",back));
+    const form=node("form","ph-form");
+    form.method="post";
+    form.autocomplete="off";
+    const save=button(label,()=>{},"ph-primary");
+    save.type="submit";
+    form.addEventListener("submit",e=>{
+      e.preventDefault();
+      if(!locked) onSubmit();
+    });
+    root.append(node("h1","",title),form,notice,save);
+    form.id="cw-phone-editor";
+    save.setAttribute("form",form.id);
+    return form;
+  }
+  function confirmDelete(title,description,label,run,back){
+    clear();
+    header();
+    root.append(node("h1","ph-status",title),note(description),notice,
+      button(label,run,"ph-danger"),button("Cancel",back,"ph-secondary"));
+  }
+  function fits(value,min,max){
+    const size=new TextEncoder().encode(value).length;
+    return size>=min && size<=max && !/[\x00-\x1f\x7f]/.test(value);
+  }
+  function editNetwork(original,saved,back=()=>show()){
+    const form=formPage(saved?"Edit network":"Add network",saved?"Save password":"Save network",()=>{
+      const ssid=original || manual.value;
+      if(!fits(ssid,1,32)) return say("Network names must be 1–32 bytes.",true);
+      if(!saved && state.networks.some(n=>n.ssid===ssid)) return say("Already saved. Edit the existing network instead.",true);
+      if(!fits(password.value,8,63)) return say("Enter a password of 8–63 bytes.",true);
+      submit("wifiSave",{ssid,password:password.value},"Network saved.");
+    },back);
+    let manual;
+    if(!original) manual=field(form,"ssid","Network name","","2.4 GHz Wi-Fi");
+    else if(saved) field(form,"ssid","Network name",original,"").readOnly=true;
+    else form.append(group("ph-list",entry("signal",original,null,null,true)));
+    const password=field(form,"password",saved?"New password":"Password","","8–63 bytes",true);
+    if(saved) root.append(button("Forget network",()=>confirmDelete("Forget "+original+"?",
+      "The watch will no longer join this network automatically.","Forget network",
+      ()=>submit("wifiDelete",{ssid:original},"Network removed."),()=>editNetwork(original,true,back)),"ph-danger"));
+  }
+  function editDevice(pc){
+    const form=formPage(pc?"Edit device":"Pair device",pc?"Save name":"Pair device",()=>{
+      const value=display.value.trim();
+      if(!/^[ -~]{1,20}$/.test(value)) return say("Use 1–20 printable ASCII characters.",true);
+      if(pc) return submit("deviceRename",{id:pc.id,name:value},"Name saved.");
+      const secret=key.value.trim();
+      if(!/^[a-f0-9]{64}$/i.test(secret)) return say("Enter all 64 characters of the pairing key.",true);
+      submit("deviceAdd",{name:value,key:secret.toLowerCase()},"Computer added.");
+    });
+    const display=field(form,"name","Display name",pc?pc.name:"","Up to 20 ASCII characters");
+    display.placeholder="OFFICE PC";
+    let key;
+    if(!pc){
+      key=field(form,"key","Pairing key","","Run PairDevice.cmd on the computer and enter its 64-character key.",true);
+      return;
+    }
+    const index=state.devices.findIndex(d=>d.id===pc.id);
+    if(state.devices.length>1){
+      const move=dir=>submit("deviceMove",{id:pc.id,dir},"Device order updated.");
+      const up=button("Move up",()=>move(-1),"ph-secondary");
+      const down=button("Move down",()=>move(1),"ph-secondary");
+      up.disabled=index===0;
+      down.disabled=index===state.devices.length-1;
+      root.append(group("ph-row ph-tools",up,down));
+    }
+    root.append(button("Remove device",()=>confirmDelete("Remove "+pc.name+"?",
+      pc.id===state.active?"Monitoring will stop. Select another computer on the watch to resume.":"You will need its pairing key to add this computer again.",
+      "Remove device",()=>submit("deviceDelete",{id:pc.id},"Computer removed."),()=>editDevice(pc)),"ph-danger"));
+  }
+  root.closePortal=()=>{state=null;scanResults=null;scanQuery="";clear();};
+  root.openPortal=()=>{
+    root.closePortal();
+    tab="wifi";
+    root.append(node("div","ph-status","Connecting to your watch…"));
+    return load();
+  };
+  /* BOOT_BEGIN */
+  root.openPortal().then(activity);
+  /* BOOT_END */
+})();
+</script>
+<!-- PORTAL_END -->
+</body>
+</html>

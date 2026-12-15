@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="574" viewBox="0 0 1440 574" role="img" aria-labelledby="title desc">
+  <title id="title">Codex Watch controls</title>
+  <desc id="desc">Hold either button for one second. Blue opens Wi-Fi setup. This QR code contains only a demo message. Yellow opens the list of paired computers.</desc>
+  <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#192333"/><stop offset=".52" stop-color="#121a26"/><stop offset="1" stop-color="#0b101a"/>
+  </linearGradient>
+  <linearGradient id="rim" x1=".13" y1=".1" x2=".87" y2=".94">
+    <stop stop-color="#808895"/><stop offset=".12" stop-color="#404956"/><stop offset=".28" stop-color="#232832"/>
+    <stop offset=".5" stop-color="#101319"/><stop offset=".72" stop-color="#343b46"/>
+    <stop offset=".87" stop-color="#161a23"/><stop offset="1" stop-color="#505864"/>
+  </linearGradient>
+  <linearGradient id="edge" x1=".12" y1="0" x2=".72" y2="1">
+    <stop stop-color="#9099a6"/><stop offset=".2" stop-color="#67707e"/><stop offset=".6" stop-color="#444b55"/><stop offset="1" stop-color="#343a47"/>
+  </linearGradient>
+  <radialGradient id="shade">
+    <stop stop-color="#000"/><stop offset=".65" stop-color="#000" stop-opacity=".75"/><stop offset=".89" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#975209"/><stop offset=".15" stop-color="#ffc254"/><stop offset=".85" stop-color="#ffc254"/><stop offset="1" stop-color="#975209"/>
+  </linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#00528b"/><stop offset=".15" stop-color="#51beff"/><stop offset=".85" stop-color="#51beff"/><stop offset="1" stop-color="#00528b"/>
+  </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1440" height="574" rx="28" fill="url(#bg)" />
+  <g font-family="Arial, Helvetica, sans-serif">
+  <g transform="translate(253 231) scale(0.81)">
+<g transform="translate(-233 -233)"><circle cx="233" cy="249" r="272" fill="url(#shade)" />
+<circle cx="233" cy="238" r="248" fill="#080c12" />
+<g transform="rotate(-45 233 233) translate(233 -16)">
+    <rect x="-46" y="-20" width="92" height="43" rx="10" fill="#161b23" stroke="#494e59" stroke-width="1.8"/>
+    <rect x="-42" y="-17" width="84" height="37" rx="8" fill="url(#yellow)" />
+    <path d="M-41 -11Q-40 -16 -33 -16H33Q40 -16 41 -11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".52"/>
+    <rect x="-42" y="-8" width="84" height="23" rx="3" fill="#000" opacity=".19"/>
+    </g>
+<g transform="rotate(45 233 233) translate(233 -11)">
+    <rect x="-46" y="-20" width="92" height="43" rx="10" fill="#161b23" stroke="#494e59" stroke-width="1.8"/>
+    <rect x="-42" y="-17" width="84" height="37" rx="8" fill="url(#blue)" />
+    <path d="M-41 -11Q-40 -16 -33 -16H33Q40 -16 41 -11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".52"/>
+    <rect x="-42" y="-8" width="84" height="23" rx="3" fill="#000" opacity=".19"/>
+    </g>
+<circle cx="233" cy="233" r="247" fill="#141922" />
+<circle cx="233" cy="233" r="244" fill="url(#rim)" stroke="url(#edge)" stroke-width="1.3"/>
+<circle cx="233" cy="233" r="235" fill="#06090f" />
+<circle cx="233" cy="233" r="233" fill="#000" />
+<circle cx="233" cy="233" r="215" fill="none" stroke="#172230" stroke-width="17"/><path d="M233 18A215 215 0 1 1 24.755 179.532" fill="none" stroke="#51beff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="233" cy="233" r="193" fill="none" stroke="#24262a" stroke-width="7"/><path d="M233 40A193 193 0 1 1 70.045 129.585" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="233" y="96" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff" >Release Notes</text>
+<g transform="translate(181 136) scale(1)">
+<path d="M-13 0L-4 9L14 -9" fill="none" stroke="#52e39f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="254" y="148" text-anchor="middle" font-size="35" font-weight="bold" fill="#52e39f" >Done</text>
+<text x="233" y="237" text-anchor="middle" font-size="86" font-weight="normal" fill="#f5f8ff" font-family="Segoe UI, Arial, Helvetica, sans-serif">03:12</text>
+<text x="233" y="287" text-anchor="middle" font-size="21.5" font-weight="bold" fill="#fff" >84% Left</text>
+<text x="233" y="319" text-anchor="middle" font-size="18" font-weight="normal" fill="#919bab" >7d  /  Resets in 4d 21h 36m</text>
+<circle cx="215" cy="345" r="4.5" fill="#65778c" /><circle cx="233" cy="345" r="4.5" fill="#65778c" /><circle cx="251" cy="345" r="6" fill="#ffffff" />
+<g transform="translate(233 378) scale(1)">
+<path d="M-95 -3A19.8 19.8 0 0 1 -67 -3 M-90 2A12.73 12.73 0 0 1 -72 2" fill="none" stroke="#94a1b4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-81" cy="7" r="3" fill="#94a1b4" /><text x="0" y="6" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#94a1b4" letter-spacing=".8">OFFICE PC</text><rect x="66" y="-10" width="27" height="19" rx="4" fill="none" stroke="#94a1b4" stroke-width="1.6"/><rect x="69" y="-7" width="17" height="13" rx="1" fill="#94a1b4" /><rect x="95" y="-4" width="3" height="7" rx="1" fill="#94a1b4" />
+</g></g>
+</g><g transform="translate(720 231) scale(0.81)">
+<g transform="translate(-233 -233)"><circle cx="233" cy="249" r="272" fill="url(#shade)" />
+<circle cx="233" cy="238" r="248" fill="#080c12" />
+<g transform="rotate(-45 233 233) translate(233 -16)">
+    <rect x="-46" y="-20" width="92" height="43" rx="10" fill="#161b23" stroke="#494e59" stroke-width="1.8"/>
+    <rect x="-42" y="-17" width="84" height="37" rx="8" fill="url(#yellow)" />
+    <path d="M-41 -11Q-40 -16 -33 -16H33Q40 -16 41 -11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".52"/>
+    <rect x="-42" y="-8" width="84" height="23" rx="3" fill="#000" opacity=".19"/>
+    </g>
+<g transform="rotate(45 233 233) translate(233 -16)">
+    <rect x="-46" y="-20" width="92" height="43" rx="10" fill="#161b23" stroke="#494e59" stroke-width="1.8"/>
+    <rect x="-42" y="-17" width="84" height="37" rx="8" fill="url(#blue)" />
+    <path d="M-41 -11Q-40 -16 -33 -16H33Q40 -16 41 -11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".52"/>
+    <rect x="-42" y="-8" width="84" height="23" rx="3" fill="#000" opacity=".19"/>
+    </g>
+<circle cx="233" cy="233" r="247" fill="#141922" />
+<circle cx="233" cy="233" r="244" fill="url(#rim)" stroke="url(#edge)" stroke-width="1.3"/>
+<circle cx="233" cy="233" r="235" fill="#06090f" />
+<circle cx="233" cy="233" r="233" fill="#fff" />
+<path fill="#000" shape-rendering="crispEdges" d="M110 110h52v7h-52zM170 110h7v7h-7zM185 110h7v7h-7zM199 110h8v7h-8zM214 110h8v7h-8zM229 110h8v7h-8zM244 110h23v7h-23zM281 110h8v7h-8zM304 110h52v7h-52zM110 117h7v8h-7zM155 117h7v8h-7zM170 117h7v8h-7zM185 117h7v8h-7zM214 117h8v8h-8zM229 117h15v8h-15zM267 117h22v8h-22zM304 117h7v8h-7zM349 117h7v8h-7zM110 125h7v7h-7zM125 125h22v7h-22zM155 125h7v7h-7zM177 125h8v7h-8zM207 125h22v7h-22zM244 125h15v7h-15zM274 125h7v7h-7zM289 125h7v7h-7zM304 125h7v7h-7zM319 125h22v7h-22zM349 125h7v7h-7zM110 132h7v8h-7zM125 132h22v8h-22zM155 132h7v8h-7zM170 132h7v8h-7zM244 132h8v8h-8zM274 132h7v8h-7zM289 132h7v8h-7zM304 132h7v8h-7zM319 132h22v8h-22zM349 132h7v8h-7zM110 140h7v7h-7zM125 140h22v7h-22zM155 140h7v7h-7zM229 140h8v7h-8zM244 140h8v7h-8zM289 140h7v7h-7zM304 140h7v7h-7zM319 140h22v7h-22zM349 140h7v7h-7zM110 147h7v8h-7zM155 147h7v8h-7zM177 147h15v8h-15zM214 147h38v8h-38zM304 147h7v8h-7zM349 147h7v8h-7zM110 155h52v7h-52zM170 155h7v7h-7zM185 155h7v7h-7zM199 155h8v7h-8zM214 155h8v7h-8zM229 155h8v7h-8zM244 155h8v7h-8zM259 155h8v7h-8zM274 155h7v7h-7zM289 155h7v7h-7zM304 155h52v7h-52zM170 162h15v8h-15zM222 162h22v8h-22zM252 162h7v8h-7zM274 162h7v8h-7zM289 162h7v8h-7zM110 170h7v7h-7zM125 170h15v7h-15zM147 170h23v7h-23zM192 170h7v7h-7zM214 170h30v7h-30zM267 170h7v7h-7zM281 170h8v7h-8zM304 170h7v7h-7zM326 170h8v7h-8zM341 170h15v7h-15zM110 177h7v8h-7zM125 177h7v8h-7zM162 177h15v8h-15zM192 177h7v8h-7zM207 177h7v8h-7zM229 177h45v8h-45zM281 177h8v8h-8zM304 177h7v8h-7zM326 177h8v8h-8zM349 177h7v8h-7zM117 185h8v7h-8zM132 185h38v7h-38zM199 185h15v7h-15zM244 185h8v7h-8zM274 185h15v7h-15zM296 185h30v7h-30zM334 185h22v7h-22zM110 192h15v7h-15zM147 192h8v7h-8zM162 192h23v7h-23zM192 192h15v7h-15zM229 192h15v7h-15zM296 192h8v7h-8zM311 192h23v7h-23zM349 192h7v7h-7zM110 199h7v8h-7zM125 199h7v8h-7zM140 199h30v8h-30zM185 199h22v8h-22zM214 199h23v8h-23zM259 199h8v8h-8zM274 199h7v8h-7zM289 199h15v8h-15zM319 199h7v8h-7zM341 199h8v8h-8zM117 207h8v7h-8zM132 207h23v7h-23zM162 207h8v7h-8zM177 207h8v7h-8zM192 207h30v7h-30zM237 207h7v7h-7zM259 207h15v7h-15zM289 207h7v7h-7zM311 207h8v7h-8zM326 207h8v7h-8zM125 214h22v8h-22zM155 214h22v8h-22zM185 214h7v8h-7zM207 214h7v8h-7zM252 214h15v8h-15zM289 214h15v8h-15zM319 214h15v8h-15zM117 222h23v7h-23zM147 222h8v7h-8zM170 222h7v7h-7zM185 222h7v7h-7zM199 222h15v7h-15zM222 222h7v7h-7zM244 222h8v7h-8zM267 222h22v7h-22zM296 222h8v7h-8zM311 222h8v7h-8zM326 222h30v7h-30zM110 229h7v8h-7zM125 229h22v8h-22zM155 229h7v8h-7zM170 229h7v8h-7zM185 229h7v8h-7zM199 229h23v8h-23zM244 229h8v8h-8zM259 229h22v8h-22zM296 229h23v8h-23zM334 229h7v8h-7zM349 229h7v8h-7zM117 237h8v7h-8zM162 237h15v7h-15zM185 237h22v7h-22zM222 237h15v7h-15zM244 237h8v7h-8zM259 237h8v7h-8zM274 237h15v7h-15zM304 237h30v7h-30zM349 237h7v7h-7zM110 244h7v8h-7zM125 244h15v8h-15zM155 244h37v8h-37zM222 244h7v8h-7zM244 244h8v8h-8zM259 244h8v8h-8zM289 244h30v8h-30zM334 244h15v8h-15zM147 252h8v7h-8zM162 252h52v7h-52zM222 252h7v7h-7zM237 252h30v7h-30zM274 252h15v7h-15zM296 252h8v7h-8zM349 252h7v7h-7zM125 259h7v8h-7zM140 259h22v8h-22zM170 259h15v8h-15zM199 259h8v8h-8zM229 259h8v8h-8zM252 259h7v8h-7zM267 259h7v8h-7zM281 259h8v8h-8zM296 259h8v8h-8zM334 259h15v8h-15zM110 267h7v7h-7zM132 267h8v7h-8zM162 267h8v7h-8zM192 267h7v7h-7zM207 267h37v7h-37zM259 267h8v7h-8zM274 267h15v7h-15zM304 267h15v7h-15zM326 267h15v7h-15zM140 274h7v7h-7zM155 274h7v7h-7zM170 274h7v7h-7zM185 274h7v7h-7zM222 274h7v7h-7zM237 274h7v7h-7zM252 274h59v7h-59zM326 274h8v7h-8zM341 274h15v7h-15zM117 281h8v8h-8zM140 281h15v8h-15zM162 281h15v8h-15zM199 281h8v8h-8zM222 281h7v8h-7zM244 281h8v8h-8zM259 281h8v8h-8zM281 281h8v8h-8zM296 281h8v8h-8zM326 281h8v8h-8zM110 289h7v7h-7zM125 289h7v7h-7zM155 289h7v7h-7zM170 289h15v7h-15zM192 289h7v7h-7zM207 289h7v7h-7zM229 289h15v7h-15zM252 289h15v7h-15zM289 289h37v7h-37zM170 296h22v8h-22zM222 296h15v8h-15zM281 296h15v8h-15zM319 296h7v8h-7zM110 304h52v7h-52zM170 304h15v7h-15zM192 304h22v7h-22zM237 304h22v7h-22zM281 304h15v7h-15zM304 304h7v7h-7zM319 304h15v7h-15zM341 304h8v7h-8zM110 311h7v8h-7zM155 311h7v8h-7zM170 311h15v8h-15zM192 311h22v8h-22zM222 311h30v8h-30zM267 311h7v8h-7zM281 311h15v8h-15zM319 311h22v8h-22zM349 311h7v8h-7zM110 319h7v7h-7zM125 319h22v7h-22zM155 319h7v7h-7zM177 319h45v7h-45zM229 319h23v7h-23zM259 319h15v7h-15zM281 319h45v7h-45zM334 319h15v7h-15zM110 326h7v8h-7zM125 326h22v8h-22zM155 326h7v8h-7zM170 326h7v8h-7zM199 326h15v8h-15zM229 326h15v8h-15zM252 326h7v8h-7zM267 326h29v8h-29zM349 326h7v8h-7zM110 334h7v7h-7zM125 334h22v7h-22zM155 334h7v7h-7zM170 334h7v7h-7zM185 334h14v7h-14zM222 334h22v7h-22zM274 334h7v7h-7zM289 334h7v7h-7zM304 334h15v7h-15zM326 334h8v7h-8zM110 341h7v8h-7zM155 341h7v8h-7zM177 341h15v8h-15zM199 341h23v8h-23zM237 341h22v8h-22zM281 341h15v8h-15zM304 341h7v8h-7zM349 341h7v8h-7zM110 349h52v7h-52zM170 349h37v7h-37zM214 349h8v7h-8zM237 349h15v7h-15zM267 349h22v7h-22zM296 349h8v7h-8zM334 349h7v7h-7z"/><text x="233" y="421" text-anchor="middle" font-size="19" font-weight="normal" fill="#454a52" >Join Wi-Fi</text></g>
+</g><g transform="translate(1187 231) scale(0.81)">
+<g transform="translate(-233 -233)"><circle cx="233" cy="249" r="272" fill="url(#shade)" />
+<circle cx="233" cy="238" r="248" fill="#080c12" />
+<g transform="rotate(-45 233 233) translate(233 -16)">
+    <rect x="-46" y="-20" width="92" height="43" rx="10" fill="#161b23" stroke="#494e59" stroke-width="1.8"/>
+    <rect x="-42" y="-17" width="84" height="37" rx="8" fill="url(#yellow)" />
+    <path d="M-41 -11Q-40 -16 -33 -16H33Q40 -16 41 -11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".52"/>
+    <rect x="-42" y="-8" width="84" height="23" rx="3" fill="#000" opacity=".19"/>
+    </g>
+<g transform="rotate(45 233 233) translate(233 -16)">
+    <rect x="-46" y="-20" width="92" height="43" rx="10" fill="#161b23" stroke="#494e59" stroke-width="1.8"/>
+    <rect x="-42" y="-17" width="84" height="37" rx="8" fill="url(#blue)" />
+    <path d="M-41 -11Q-40 -16 -33 -16H33Q40 -16 41 -11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".52"/>
+    <rect x="-42" y="-8" width="84" height="23" rx="3" fill="#000" opacity=".19"/>
+    </g>
+<circle cx="233" cy="233" r="247" fill="#141922" />
+<circle cx="233" cy="233" r="244" fill="url(#rim)" stroke="url(#edge)" stroke-width="1.3"/>
+<circle cx="233" cy="233" r="235" fill="#06090f" />
+<circle cx="233" cy="233" r="233" fill="#000" />
+<text x="233" y="76" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff" letter-spacing="4">DEVICES</text>
+<g transform="translate(233 150) scale(1)">
+<rect x="-51" y="-33" width="102" height="66" rx="9" fill="#d6deeb" /><rect x="-47" y="-29" width="94" height="54" rx="6" fill="#0a1420" /><circle cx="0" cy="29" r="2" fill="#000" /><rect x="-8" y="32" width="16" height="13" rx="2" fill="#d6deeb" /><rect x="-27" y="42" width="54" height="4" rx="2" fill="#d6deeb" />
+</g>
+<path d="M58 220L48 233L58 246M408 220L418 233L408 246" fill="none" stroke="#aab9ca" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="233" y="249" text-anchor="middle" font-size="35" font-weight="bold" fill="#fff" >STUDIO PC</text>
+<text x="233" y="294" text-anchor="middle" font-size="24" font-weight="normal" fill="#52e39f" >Online</text>
+<text x="233" y="333" text-anchor="middle" font-size="18" font-weight="normal" fill="#909fb4" >Tap to select</text>
+<circle cx="215" cy="383" r="3" fill="#506075" /><circle cx="233" cy="383" r="5" fill="#ffffff" /><circle cx="251" cy="383" r="3" fill="#506075" /></g>
+</g><text x="253" y="488" text-anchor="middle" font-size="28" font-weight="bold" fill="#f5f8ff" >Hold a key for 1 second</text><text x="253" y="528" text-anchor="middle" font-size="22" font-weight="normal" fill="#b3c2d5" >Release early to cancel.</text>
+<text x="720" y="488" text-anchor="middle" font-size="28" font-weight="bold" fill="#51beff" >Blue · Wi-Fi setup</text><text x="720" y="528" text-anchor="middle" font-size="22" font-weight="normal" fill="#b3c2d5" >Demo only. Scan your watch.</text>
+<text x="1187" y="488" text-anchor="middle" font-size="28" font-weight="bold" fill="#ffc254" >Yellow · Switch PCs</text><text x="1187" y="528" text-anchor="middle" font-size="22" font-weight="normal" fill="#b3c2d5" >Swipe, then tap to select.</text>
+  </g>
+</svg>
