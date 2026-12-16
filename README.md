@@ -27,9 +27,9 @@ Step away from your desk and see which Codex chat is still running, which needs 
 | Package | When to use it |
 | --- | --- |
 | **[Windows x64 · 1.1.3](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.3/CodexWatch-1.1.3-win-x64.exe)** | Download and run the portable EXE. If the in-app update check fails, see [Updating from a browser](#updating-from-a-browser). |
-| **[C152 · 2.1.3 · Full image](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.1.3/CodexWatch-C152.bin)** | First installation or full reinstall at `0x0`. |
-| **[C152 · 2.1.3 · App only](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.1.3/CodexWatch-C152-app.bin)** | Upgrade at `0x10000` only after confirming a matching partition layout with app0 active. |
-| [Firmware source](firmware/) · [ZIP](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.1.3/CodexWatch-C152-2.1.3-source.zip) | Includes the local setup page, sounds and build scripts. |
+| **[C152 · 2.2.0 · Full image](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.2.0/CodexWatch-C152.bin)** | First installation or full reinstall at `0x0`. |
+| **[C152 · 2.2.0 · App only](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.2.0/CodexWatch-C152-app.bin)** | Upgrade at `0x10000` only after confirming a matching partition layout with app0 active. |
+| [Firmware source](firmware/) · [ZIP](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/firmware-v2.2.0/CodexWatch-C152-2.2.0-source.zip) | Includes the local setup page, sounds and build scripts. |
 
 [Windows app](WINDOWS.md) · [Watch firmware](firmware/README.md) · [Flashing and verification](FLASHING.md) · [Latest Windows update](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/latest)
 

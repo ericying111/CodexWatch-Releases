@@ -5,7 +5,7 @@
 #include <Preferences.h>
 
 namespace cw {
-constexpr const char* firmwareVersion="2.1.3";
+constexpr const char* firmwareVersion="2.2.0";
 constexpr int maxNetworks = 10;
 constexpr int maxDevices = 10;
 struct Computer { String id, name, key, host; };
@@ -25,6 +25,7 @@ bool selectDevice(int index);
 bool hasWifi();
 bool takeWifiSaved();
 void networkTick();
+void retryWifiOnInput();
 
 bool startPortal();
 bool portalTick();

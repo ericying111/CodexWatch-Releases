@@ -11,6 +11,10 @@
 #include "outer_ring.hpp"
 #include "taskdeck.hpp"
 #include "feedback.hpp"
+#include "cadence.hpp"
+#include "panel_power.hpp"
+#include <freertos/FreeRTOS.h>
+#include <freertos/semphr.h>
 
 extern const int16_t toneBank[] asm("_binary_web_tones_pcm_start");
 
@@ -26,6 +30,29 @@ WiFiUDP udp;
 String serialLine, lastEvent;
 uint32_t polled = 0, received = 0, changed = 0, lastDraw = 0, lastSweep = 0;
 bool dirty = true, dimmed = false, blanked = false;
+cw::PanelPower panelPower;
+uint32_t loopCount=0, sweepCount=0;
+// Sample the panel's TE pin only on a USB diagnostic request. The next
+// response reports edges in the preceding sample, independent of drawing.
+volatile uint32_t panelEdges=0;
+uint32_t sampleStart=0, lastEdges=0;
+bool samplingPanel=false;
+void IRAM_ATTR onPanelEdge() { ++panelEdges; }
+void samplePanel() {
+    if (samplingPanel || !(panelPower.flags() & 2)) return;
+    panelEdges=0;
+    sampleStart=millis();
+    samplingPanel=true;
+    attachInterrupt(38,onPanelEdge,RISING);
+}
+SemaphoreHandle_t inputEdge=nullptr;
+volatile bool waitingForInput=false;
+void IRAM_ATTR onInputEdge() {
+    if (!waitingForInput) return;
+    BaseType_t woke=pdFALSE;
+    xSemaphoreGiveFromISR(inputEdge,&woke);
+    if (woke) portYIELD_FROM_ISR();
+}
 enum class UsbSetup { None, Network, Computer };
 UsbSetup armed=UsbSetup::None;
 enum class Page { Face, Portal, Devices };
@@ -101,6 +128,12 @@ void serialSettings() {
             cw::reportPortal(received && millis()-received<=timeoutMs);
         } else if (serialLine=="CWS?") {
             cw::reportStation();
+        } else if (serialLine=="CWP?") {
+            // Read-only power counters. No identity, network or task data.
+            Serial.printf("CW/1 POWER flags=%u dim=%u blank=%u ms=%u loops=%u sweeps=%u te=%u\r\n",
+                unsigned(panelPower.flags()),unsigned(dimmed),unsigned(blanked),
+                unsigned(millis()),unsigned(loopCount),unsigned(sweepCount),unsigned(lastEdges));
+            samplePanel();
         } else if (serialLine.startsWith("CWV|")) {
             checkView(serialLine);
         } else if (serialLine.startsWith("CW@")) {
@@ -136,11 +169,12 @@ String mac(int index,const String &body) {
 }
 
 void wake() {
+    waitingForInput=false;
     changed = millis();
     motionAt = changed;
     dimmed = false;
     blanked = false;
-    M5.Display.setBrightness(120);
+    panelPower.wake();
     dirty = true;
 }
 
@@ -174,18 +208,19 @@ template<class Screen> void ring(Screen &g, int x, int y, int radius, int halfWi
     }
 }
 
-// Only the moving end changes between seconds. The 22 px square fits
-// between the quota circle and the panel edge, even at 45 degrees.
+// The previous endpoint is farther back at the slower dimmed cadence.
+// Both patch sizes clear the quota circle, even at 45 degrees.
 void advanceSweep(uint32_t now) {
     drawnSweep=runningClock.angle(now);
     const float rad=drawnSweep*DEG_TO_RAD;
     const int cx=canvas.width()/2, cy=canvas.height()/2;
-    const int x=cx+lroundf(cw::outerRadius*sinf(rad))-11, y=cy-lroundf(cw::outerRadius*cosf(rad))-11;
-    canvas.setClipRect(x,y,22,22);
-    canvas.fillRect(x,y,22,22,TFT_BLACK);
+    const int margin=cw::tipMargin(dimmed), side=2*margin;
+    const int x=cx+lroundf(cw::outerRadius*sinf(rad))-margin, y=cy-lroundf(cw::outerRadius*cosf(rad))-margin;
+    canvas.setClipRect(x,y,side,side);
+    canvas.fillRect(x,y,side,side,TFT_BLACK);
     cw::paintOuter(canvas,drawnSweep,canvas.color565(81,190,255),buffered);
     canvas.clearClipRect();
-    M5.Display.setClipRect(x,y,22,22);
+    M5.Display.setClipRect(x,y,side,side);
     canvas.pushSprite(0,0);
     M5.Display.clearClipRect();
     lastSweep=now;
@@ -435,6 +470,21 @@ template<class Screen> void drawFace(Screen &g,uint32_t now,bool held) {
     }
 }
 #include "watch_pages.hpp"
+
+void waitWhileBlanked() {
+    // The IRQ only ends this wait. M5.update() still validates the input
+    // on the normal task, including debounce and first-tap suppression.
+    static unsigned quickSamples=0;
+    const uint32_t now=millis();
+    const bool urgent=quickSamples || haptic.burst.count || pending>=0 || hold.key;
+    if (quickSamples) --quickSamples;
+    const bool awaiting=(metaQuery.length() && now-queriedAt<180U) ||
+                        (tileWanted && now-tileAt<180U);
+    const uint32_t pause=cw::idleWait(urgent,bound && validPC(cw::active),
+                               awaiting,now-polled,deck.ready ? 1000U : pollMs);
+    if (!inputEdge) { delay(pause<12U ? pause : 12U); return; }
+    if (xSemaphoreTake(inputEdge,pdMS_TO_TICKS(pause))==pdTRUE) quickSamples=8;
+}
 }  // namespace
 
 void setup() {
@@ -443,6 +493,14 @@ void setup() {
     cfg.internal_spk=true;
     cfg.internal_imu=false;
     M5.begin(cfg);
+    panelPower.begin();
+    if (M5.getBoard()==m5::board_t::board_M5StopWatch) {
+        inputEdge=xSemaphoreCreateBinary();
+        if (inputEdge) {
+            // C152 BtnA, BtnB and CST820 touch interrupt. Leave pin modes intact.
+            for (int pin : {2,1,13}) attachInterrupt(pin,onInputEdge,FALLING);
+        }
+    }
     M5.Speaker.begin();
     Serial.begin(115200);
     M5.Power.setVibration(0);
@@ -458,6 +516,12 @@ void setup() {
 }
 
 void loop() {
+    ++loopCount;
+    if (samplingPanel && millis()-sampleStart>=160U) {
+        detachInterrupt(38);
+        lastEdges=panelEdges;
+        samplingPanel=false;
+    }
     M5.update();
     serialSettings();
     haptic.tick(millis());
@@ -478,32 +542,43 @@ void loop() {
     const bool busy=state=="RUNNING" || state=="APPROVAL";
     if (!dimmed && now-changed>30000) { M5.Display.setBrightness(32); dimmed=true; }
     const bool blank=now-changed>(busy ? 180000UL : 65000UL);
-    if (blank && !blanked) { M5.Display.setBrightness(0); blanked=true; }
+    if (blank && !blanked) {
+        waitingForInput=inputEdge!=nullptr;
+        panelPower.sleep();
+        blanked=true;
+    }
+    const bool panelReady=panelPower.ready(millis());
+    if (blanked) { waitWhileBlanked(); return; }
+    if (!panelReady) { delay(5); return; }
     const bool modal=page==Page::Devices || showingHold() || portalFailed;
     const bool animating=showingHold() || transitioningFrom>=0 || outcome!=Result::None;
-    const bool sweeping=!blank && !modal && state=="RUNNING";
+    const bool sweeping=!modal && state=="RUNNING";
     const uint32_t interval=animating ? 24UL : modal ? 330UL :
         state=="DONE" && now-completedAt<700 ? 32UL :
-        (sweeping && !buffered ? 40UL : 1000UL);
+        (sweeping && !buffered ? (dimmed ? cw::sweepInterval(true) : 40UL) : 1000UL);
     // Repaint the digits and reset the entire arc at the minute boundary.
     // A long frame must also repaint the path missed by the small tip patch.
-    const bool redrawSweep=sweeping && (now-lastSweep>65U ||
+    const bool redrawSweep=sweeping && (now-lastSweep>cw::patchDeadline(dimmed) ||
         runningClock.elapsedMs(now)/1000U!=runningClock.elapsedMs(lastSweep)/1000U);
     const uint32_t motionAge=now-motionAt;
     const bool moving=!modal && ((state=="DONE" || state=="ERROR") ? motionAge<750 :
         state!="APPROVAL" || motionAge%1800<900);
     const bool fastIcon=busy || state=="ERROR" || state=="DONE";
     const uint32_t iconInterval=dimmed ? 140UL : (fastIcon ? 32UL : 100UL);
-    if (!blank && (dirty || redrawSweep || now-lastDraw>=interval)) {
+    if (dirty || redrawSweep || now-lastDraw>=interval) {
         if (buffered) {
             compose(canvas,now);
             canvas.pushSprite(0,0);
         } else compose(M5.Display,now);
         dirty=false;
+        if (sweeping) ++sweepCount;
         lastDraw=lastIcon=lastSweep=now;
     }
-    if (sweeping && buffered && now-lastSweep>=(dimmed ? 32U : 20U)) advanceSweep(now);
-    if (!blank && moving && now-lastIcon>=iconInterval) {
+    if (sweeping && buffered && now-lastSweep>=cw::sweepInterval(dimmed)) {
+        advanceSweep(now);
+        ++sweepCount;
+    }
+    if (moving && now-lastIcon>=iconInterval) {
         const int x=iconX-22, y=iconY-28;
         if (buffered) {
             canvas.fillRect(x,y,44,56,TFT_BLACK);

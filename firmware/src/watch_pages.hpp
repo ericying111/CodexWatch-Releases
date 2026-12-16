@@ -44,6 +44,7 @@ void buttons(uint32_t now) {
     }
     const auto result=hold.update(M5.BtnA.isPressed(),M5.BtnB.isPressed(),now);
     if (result==cw::KeyAction::Down) {
+        cw::retryWifiOnInput();
         touchArmed=false; wake();
     } else if (result==cw::KeyAction::Short) {
         if (page!=Page::Face) {feedback(Cue::Back);returnHome();}
@@ -68,6 +69,7 @@ void gestures(uint32_t now) {
     }
     const auto &t=M5.Touch.getDetail();
     if (t.wasPressed()) {
+        cw::retryWifiOnInput();
         tapAllowed=!blanked && !dimmed;
         moved=false;
         touchArmed=transitioningFrom<0 && pending<0 && outcome!=Result::Selected;

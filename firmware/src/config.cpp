@@ -32,8 +32,9 @@ Preferences *storage=nullptr;
 bool writable=false, paused=false, wasConnected=false;
 String requested, verifyingWifi;
 bool savedWifiEvent=false;
-enum class Phase { Start, Trying, Scan, Backoff };
+enum class Phase { Start, Trying, Scan };
 Phase phase=Phase::Start;
+StationRetry retry;
 uint32_t since=0;
 uint16_t tried=0;
 int cursor=0;
@@ -264,6 +265,11 @@ void attempt(int i,uint32_t now) {
     phase=Phase::Trying;
     since=now;
 }
+
+void roundFailed(uint32_t now) {
+    retry.roundFailed(now);
+    phase=Phase::Start;
+}
 } // namespace
 
 void beginConfig(Preferences &prefs) {
@@ -342,6 +348,10 @@ bool selectDevice(int index) {
     return commit();
 }
 
+void retryWifiOnInput() {
+    if (!paused && phase==Phase::Start) retry.retryNow();
+}
+
 // Try the last successful SSID first. Then scan asynchronously and try
 // visible saved networks by signal strength, with round-robin fallback
 // for hidden SSIDs. Each failed candidate can run only once per round.
@@ -351,6 +361,7 @@ void networkTick() {
     if (WiFi.status()==WL_CONNECTED) {
         if (!wasConnected) {
             endAttempt();
+            retry.reset();
             fullScan=false;
             wasConnected=true;
             const String name=WiFi.SSID();
@@ -367,11 +378,8 @@ void networkTick() {
         return;
     }
     if (wasConnected) { phase=Phase::Start; wasConnected=false; }
-    if (phase==Phase::Backoff) {
-        if (now-since<12000) return;
-        phase=Phase::Start;
-    }
     if (phase==Phase::Start) {
+        if (!retry.ready(now)) return;
         int i=findNetwork(saved,requested);
         verifyingWifi=i>=0 ? requested : String();
         requested="";
@@ -385,7 +393,7 @@ void networkTick() {
         verifyingWifi="";
         WiFi.disconnect(false,false);
         since=now;
-        if (tried==((1U<<saved.count)-1)) { phase=Phase::Backoff; return; }
+        if (tried==((1U<<saved.count)-1)) { roundFailed(now); return; }
         WiFi.scanNetworks(true,false,false,180);
         phase=Phase::Scan;
     } else if (phase==Phase::Scan) {
@@ -408,7 +416,7 @@ void networkTick() {
             }
         }
         if (best>=0) attempt(best,now);
-        else { phase=Phase::Backoff; since=now; }
+        else roundFailed(now);
     }
 }
 
@@ -445,6 +453,7 @@ void resumeStation() {
     WiFi.scanDelete();
     if (!hasWifi()) WiFi.mode(WIFI_OFF);
     else if (requested.length() || findNetwork(saved,WiFi.SSID())<0) WiFi.disconnect(false,true);
+    retry.reset();
     phase=Phase::Start;
     wasConnected=false;
     paused=false;

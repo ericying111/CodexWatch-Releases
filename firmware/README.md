@@ -1,10 +1,16 @@
-# Codex Watch firmware 2.1.3 for M5Stack StopWatch C152
+# Codex Watch firmware 2.2.0 for M5Stack StopWatch C152
 
 Track Codex chats on the round display, switch between paired PCs and receive sound and vibration alerts over Wi-Fi. Use the [Windows app](../WINDOWS.md) to pair a computer. For ready-to-flash images and instructions, see the [flashing guide](../FLASHING.md).
 
 ![Running, Reply on PC and Done on the C152](../images/watch.svg)
 
 This firmware targets the **M5Stack StopWatch C152** with an ESP32-S3, 16 MB of flash and OPI PSRAM. Confirm the hardware model before flashing. The PlatformIO configuration uses a generic board definition, and M5Unified detects the device at runtime. You can build and merge the images without connecting a watch.
+
+## Display and standby
+
+The green status LED turns off after startup. It may flash during reset or when entering download mode. The watch keeps listening over Wi-Fi when the display sleeps. Tap the screen or press a button to wake it. A new alert can also wake the screen.
+
+After a prolonged Wi-Fi outage, the watch waits up to five minutes between connection attempts. Press a button or tap the screen to skip the wait. If only the selected PC goes offline, the watch stays on Wi-Fi and keeps looking for that PC.
 
 ## Build from source
 
