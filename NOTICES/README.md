@@ -1,4 +1,4 @@
-# Codex Watch 1.1.0, 1.1.1 and 1.1.2 for Windows x64
+# Codex Watch 1.1.0, 1.1.1, 1.1.2 and 1.1.3 for Windows x64
 
 ## Third-party software and library replacement
 

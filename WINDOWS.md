@@ -4,7 +4,7 @@
 
 The Windows app reads local Codex session activity and sends it to the paired C152 over your network. Check which chats are running, see when a reply is needed and keep an eye on usage limits while you’re away from your PC.
 
-[Download Windows 1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.2/CodexWatch-1.1.2-win-x64.exe) · [Verify the download](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.2/SHA256SUMS.txt) · [Watch setup](FLASHING.md)
+[Download Windows 1.1.3](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.3/CodexWatch-1.1.3-win-x64.exe) · [Verify the download](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/download/v1.1.3/SHA256SUMS.txt) · [Watch setup](FLASHING.md)
 
 ## Pair Device
 
@@ -20,15 +20,18 @@ Use **Listener** to check that the service is running and **Codex sessions** to 
 
 ## Settings
 
-Use **Watch Wi-Fi** to scan and save a 2.4 GHz network over USB. Keep the PC and watch on the same trusted LAN. Set **Start with Windows** for silent startup and **Minimize to tray on close** to keep listening after you close the window.
+Select **Scan** under **Watch Wi-Fi** and wait about four seconds for the PC to find nearby 2.4 GHz networks. Choose one, enter the password and save it to the watch over USB. If scanning is unavailable, type the network name or hold the blue button for one second to start phone setup.
+
+Keep the PC and watch on the same trusted LAN. Set **Start with Windows** for silent startup and **Minimize to tray on close** to keep listening after you close the window.
 
 <img src="images/settings.png" width="740" alt="Network, startup and software update settings">
 
-Under **Software Update**, click **Check for Updates** to see the current status. If a newer version is available, review its size and notes, then choose **Update Now** or **Later**. If you’re using 1.1.0 or 1.1.1, [update once from your browser](README.md#updating-from-a-browser) to switch to the current project address.
+Under **Software Update**, click **Check for Updates** to see the current status. If a newer version is available, review its size and notes, then choose **Update Now** or **Later**. If the app cannot connect to GitHub, [update once from your browser](README.md#updating-from-a-browser).
 
 ## Windows app release notes
 
-**[Windows 1.1.2](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.2)**
+**[Windows 1.1.3](https://github.com/ericying111/CodexWatch-for-M5Stack-StopWatch-C152/releases/tag/v1.1.3)**
 
-- Fixed **Check for Updates** by including the missing TLS policy file in the portable Windows app.
-- The updater now reports local TLS setup errors separately from network failures.
+- **Watch Wi-Fi** now runs an active scan on the PC. The picker keeps the network name you typed and clears the password when you switch networks.
+- **Check for Updates** can retry through the official GitHub API if the first connection fails. It also supports explicitly configured Windows proxy scripts.
+- Scan and update errors stay visible in Settings, with details about permissions, connectivity or certificate problems.
